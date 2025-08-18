@@ -1,0 +1,55 @@
+.popup_window {
+  width: 300px;
+  height: 400px;
+  margin: 0px;
+  padding: 10px;
+  background-color: #0a1d35;
+  outline: none;
+  border: none;
+}
+
+.Title {
+  color: #7293a0;
+}
+.Quote {
+  color: #d8ddef;
+}
+.tab_options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* remove default button look */
+.tab {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
+  color: #7293a0;
+}
+
+.tab_options {
+  display: flex;
+  border: 3px;
+}
+
+/* tab content area */
+.tab {
+  padding: 10px 20px;
+}
+
+.tab_content {
+  color: #d8ddef;
+}
+
+.Title {
+  text-align: center;
+}
+
+.Quote {
+  text-align: center;
+  margin-top: -15px;
+  text-size-adjust: auto;
+}
