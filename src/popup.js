@@ -1,13 +1,14 @@
-const tabs = document.querySelector(".tab");
+const tabs = document.querySelectorAll(".tab");
+const contents = document.querySelectorAll(".tab_content");
 
-tabs.forEach((tab) => {
+tabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
-    // remove all active classes
+    // Remove all active classes
     tabs.forEach((t) => t.classList.remove("active"));
+    contents.forEach((c) => c.classList.remove("active"));
 
-    // add active to the clicked class
+    // Add active to clicked tab + corresponding content
     tab.classList.add("active");
-
-    content.innerHTML = `${tab.textContent}`;
+    contents[index].classList.add("active");
   });
 });

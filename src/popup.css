@@ -1,19 +1,29 @@
+html,
+body {
+  margin: 0px;
+  padding: 0px;
+}
+
+/* Custom popup window settings */
 .popup_window {
-  width: 300px;
+  width: 250px;
   height: 400px;
   margin: 0px;
-  padding: 10px;
-  background-color: #0a1d35;
+  padding: 15px;
+  background-color: #0d1b2a;
   outline: none;
-  border: none;
+  border: 2px solid #e0e1dd;
 }
 
 .Title {
-  color: #7293a0;
+  color: #e0e1dd;
+  font-size: 30px;
+  margin-top: -10px;
 }
 .Quote {
-  color: #d8ddef;
+  color: #778da9;
 }
+
 .tab_options {
   display: flex;
   justify-content: center;
@@ -27,22 +37,46 @@
   outline: none;
   padding: 0;
   cursor: pointer;
-  color: #7293a0;
+  color: #778da9;
 }
 
 .tab_options {
   display: flex;
-  border: 3px;
+  border: 2px;
+  padding: 5px;
 }
 
-/* tab content area */
+/* button content area */
 .tab {
-  padding: 10px 20px;
+  padding: 5px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease-in-out;
+  border-radius: 10px;
+}
+
+.tab.active {
+  color: #3caea3;
+}
+
+.tab:hover {
+  /*background-color: aquamarine;*/
+  border: 2px solid #3caea3;
+}
+
+/* Tab content */
+.tab_content.active {
+  color: #3caea3;
+  display: block;
 }
 
 .tab_content {
-  color: #d8ddef;
+  display: none;
 }
+
+/* apply to all buttons 
+.button:active {
+  background-color: white;
+} */
 
 .Title {
   text-align: center;

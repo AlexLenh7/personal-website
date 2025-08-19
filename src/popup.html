@@ -6,6 +6,7 @@
     </head>
 
     <!-- Header title with quote -->
+    <!-- TODO: Add a Idea icon to Quote -->
     <header>
       <link rel="stylesheet" href="popup.css" />
       <h1 class="Title">Lock In</h1>
@@ -13,32 +14,48 @@
     </header>
 
     <body>
-      <!-- div for settings, websites, etc -->
+      <!-- tabs for settings, websites, etc -->
       <div class="tab_options">
-        <button class="tab">
-          <span class="button_wrapper">Settings</span>
-        </button>
-        <button class="tab">
-          <span class="button_wrapper">Actions</span>
-        </button>
-        <button class="tab">
-          <span class="button_wrapper">Websites</span>
-        </button>
+        <button class="tab active">Settings</button>
+        <button class="tab">Statistics</button>
+        <button class="tab">Websites</button>
       </div>
 
-      <!-- Main section should have a navbar -->
+      <!-- Main section for content in each tab -->
+      <!-- TODO: Start implementing sliders, dropdown menus, input fields, etc -->
       <main>
-        <script src="popup.js"></script>
+        <div class="main">
+          <div class="tab_content active">
+            <section class="settings_tab">
+              <p>
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                Distinctio reiciendis facilis, magni commodi quasi, voluptatem
+                qui repellat obcaecati, eos sit iure dolorum quo tempora
+                consequatur culpa ab! Odio, fugit molestias?
+              </p>
+            </section>
+          </div>
 
-        <div class="tab_content">
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis
-            illo fugiat veritatis molestias explicabo doloribus laborum! Tempora
-            perspiciatis, autem necessitatibus beatae optio quidem aliquam a
-            expedita possimus illum nemo odit!
-          </p>
+          <div class="tab_content">
+            <section class="stats_tab">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt,
+                deleniti!
+              </p>
+            </section>
+          </div>
+
+          <div class="tab_content">
+            <section class="websites_tab">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Mollitia, suscipit.
+              </p>
+            </section>
+          </div>
         </div>
       </main>
+      <script src="popup.js"></script>
     </body>
   </div>
 </html>
