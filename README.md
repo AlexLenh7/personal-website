@@ -1,1 +1,1 @@
-# personal-website
+# Lock-In Chrome Extension

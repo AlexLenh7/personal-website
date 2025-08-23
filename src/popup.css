@@ -5,57 +5,79 @@ body {
 }
 
 /* Custom popup window settings */
-.popup_window {
-  width: 250px;
+.popup-window {
+  position: relative;
+  width: 275px;
   height: 400px;
   margin: 0px;
   padding: 15px;
   background-color: #0d1b2a;
   outline: none;
-  border: 2px solid #e0e1dd;
+  box-shadow: 0 0 0 10px #e0e1dd;
+  border: 3px solid #e0e1dd;
+  box-sizing: border-box;
 }
 
-.Title {
+/* Title styles */
+.title {
   color: #e0e1dd;
   font-size: 30px;
   margin-top: -10px;
-}
-.Quote {
-  color: #778da9;
+  text-align: center;
 }
 
-.tab_options {
+/* Quote display styles */
+.quote-container {
+  text-align: center;
+}
+.quote {
+  display: inline-flex;
+  align-items: center;
+  color: #e0e1dd;
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  padding: 0px 3px;
+  margin: 0 auto;
+  margin-top: -15px;
+}
+
+/* Quote Icon Styles */
+.icon {
+  fill: #e0e1dd;
+  height: 25px;
+  width: 25px;
+}
+
+/* Tab bar buttons nav style */
+.tab-options {
   display: flex;
   justify-content: center;
   gap: 15px;
+  padding: 5px;
 }
 
-/* remove default button look */
 .tab {
+  /* remove default button look */
   background: none;
   border: none;
   outline: none;
   padding: 0;
   cursor: pointer;
   color: #778da9;
-}
 
-.tab_options {
-  display: flex;
-  border: 2px;
-  padding: 5px;
-}
-
-/* button content area */
-.tab {
+  /* button content area */
   padding: 5px;
   border: 2px solid transparent;
-  transition: border-color 0.2s ease-in-out;
+  transition: border-color 0.3s ease-in-out;
   border-radius: 10px;
+
+  font-size: 4.5vw;
 }
 
 .tab.active {
-  color: #3caea3;
+  color: #e0e1dd;
+  background-color: #3caea3;
+  transition: background-color 0.3s ease-in-out;
 }
 
 .tab:hover {
@@ -64,26 +86,367 @@ body {
 }
 
 /* Tab content */
-.tab_content.active {
+.tab-content.active {
   color: #3caea3;
   display: block;
 }
 
-.tab_content {
+.tab-content {
   display: none;
 }
 
-/* apply to all buttons 
-.button:active {
-  background-color: white;
+/* website content button styles */
+/* .main .website-buttons button {
+  background: none;
+  outline: none;
+  margin: none;
+  padding: 3px;
+  cursor: pointer;
+  color: #778da9;
+
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease-in-out;
+  border-radius: 10px;
 } */
 
-.Title {
+#website-add {
+  background: none;
+  outline: none;
+  margin-top: 10px;
+  padding: 3px;
+  cursor: pointer;
+  color: #778da9;
+  display: flex;
+  justify-content: center;
+  border: 2px solid #e0e1dd;
+  /* transition: background-color 0.3s ease-in-out; */
+  transition: color 0.3s ease-in-out;
+  transition: border 0.3s ease-in-out;
+  border-radius: 10px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#website-add:hover {
+  color: #e0e1dd;
+  margin: none;
+  /* background-color: green; */
+  border: 2px solid green;
+}
+
+#website-add:active {
+  background-color: green;
+  color: #e0e1dd;
+  transition: background-color 0.1s ease-in-out;
+}
+
+#new-website {
+  background-color: #0d1b2a;
+  border: 2px solid #e0e1dd;
+  color: #778da9;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px;
+  border-top-width: 2px;
+  margin-top: 5px;
+}
+
+#new-website:focus {
+  outline: none;
+  background-color: #0d1b2a;
+}
+
+#website-list input {
+  background-color: #0d1b2a;
+  border: solid #e0e1dd;
+  border-width: 0 2px 2px 2px;
+  color: #778da9;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px;
+  margin: 0px;
+}
+
+#website-list {
+  max-height: 200px;
+  overflow: auto;
+}
+
+#website-list input:focus {
+  outline: none;
+  color: #e0e1dd;
+  background-color: #778da9;
+}
+
+/* Settings tab styles */
+.main .setting-actions button {
+  flex: 1; /* all buttons equal width */
+  border: none;
+  background: none;
+  outline: none;
+  padding: 5px;
+  cursor: pointer;
+  color: #778da9;
+  font-size: 14px;
+  z-index: 2; /* keep text above slider */
+  position: relative;
+}
+
+.settings-tab {
   text-align: center;
 }
 
-.Quote {
+.tab_slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 3); /* 3 buttons */
+  height: 100%;
+  background-color: #ca3535;
+  border-radius: 12px; /* match parent radius */
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.tab_slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 3);
+  height: 100%;
+  background-color: #ca3535;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.setting-actions {
+  position: relative; /* so slider is positioned inside */
+  display: flex;
+  justify-content: center;
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  overflow: hidden; /* keeps slider inside rounded border */
+}
+
+.main .setting-buttons.active {
+  color: #e0e1dd; /* active text contrast */
+}
+
+#setting-action-note {
+  font-size: 10px;
+  color: #778da9;
+  margin: 1px;
+}
+
+/* time styles */
+/* .main .setting-time {
+  position: relative;
+  display: flex;
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 5px;
+  width: 100%;
+  padding: 3px;
+} */
+
+.setting-time-container {
+  /* border: 2px solid #e0e1dd;
+  border-radius: 12px; */
+  margin-top: 5px;
+  gap: 2px;
+  justify-content: center;
+  display: flex;
+}
+
+.setting-time-container button {
+  outline: none;
+  background-color: #0d1b2a;
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  padding: 5px;
+  position: relative;
+  box-sizing: border-box;
+  width: 78px;
+}
+
+.setting-time-container input {
+  outline: none;
+  background-color: #0d1b2a;
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  padding: 5px;
+  position: relative;
+  box-sizing: border-box;
+  width: 78px;
+}
+
+.input-wrap,
+#time-disable {
+  position: relative;
+  flex: 1;
+}
+
+#label-minutes {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #778da9;
+  pointer-events: none;
+  transition: 0.2s ease;
+  font-size: 14px;
+}
+
+#label-hours {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #778da9;
+  pointer-events: none;
+  transition: 0.2s ease;
+  font-size: 14px;
+}
+
+#label-hours,
+#label-minutes {
+  top: 43%;
+}
+
+#time-field-hours:focus + #label-hours,
+#time-field-minutes:focus + #label-minutes {
+  opacity: 0;
+  transition: all 0.2s ease;
+  font-size: 10px;
+  transform: translate(30%, -40%);
+}
+
+#time-field-hours:not(:placeholder-shown) + #label-hours,
+#time-field-minutes:not(:placeholder-shown) + #label-minutes {
+  opacity: 1;
+  transition: all 0.2s ease;
+  font-size: 10px;
+  transform: translate(-25%, -40%);
+  color: #e0e1dd;
+}
+
+/* when the placeholder is visible */
+#time-field-hours:not(:placeholder-shown),
+#time-field-minutes:not(:placeholder-shown) {
+  text-align: left;
+  padding-left: 15%;
+}
+
+/* Add text-align center to input-wrap to center everything */
+.input-wrap {
+  position: relative;
+  flex: 1;
   text-align: center;
-  margin-top: -15px;
-  text-size-adjust: auto;
+}
+
+.setting-time-container input {
+  color: #e0e1dd;
+  line-height: 1;
+  text-align: center;
+  position: relative;
+}
+
+.setting-time-container input:focus {
+  outline: none;
+  /* background-color: #778da9; */
+  color: #e0e1dd;
+}
+
+/* time disable button styles */
+#time-disable {
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  padding: 5px;
+  outline: none;
+  background-color: #0d1b2a;
+  margin: none;
+  overflow: hidden;
+  color: #778da9;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#time-disable.active {
+  background-color: #a1a1a1;
+  color: #e0e1dd;
+  transition: background-color 0.3s ease-in-out;
+}
+
+#setting-time-note {
+  font-size: 10px;
+  color: #778da9;
+  margin: 1px;
+}
+
+/* .main .setting-time {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0px;
+  gap: 5px;
+  font-size: 14px;
+} */
+
+/* TODO: Add animations for drop down menu */
+/* focus mode styles */
+.dropdown-mode button {
+  outline: none;
+  display: flex;
+  background: none;
+  border: 2px solid #e0e1dd;
+  border-radius: 12px;
+  color: #778da9;
+  padding: 5px;
+  margin-top: 5px;
+  cursor: pointer;
+  justify-content: center;
+  width: 100%;
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.dropdown-mode:not(.show) .mode-button:not(.active) {
+  display: none;
+}
+
+.dropdown-mode.show .mode-button {
+  display: block;
+}
+
+/* button styles on hover */
+.dropdown-mode button:hover {
+  background-color: #0d1b2a;
+  border: 2px solid #e0e1dd;
+  color: #e0e1dd;
+}
+
+#setting-normal-mode.active {
+  background-color: #3caea3;
+  color: #e0e1dd;
+  transition: background-color 0.3s ease-in-out;
+}
+
+#setting-focus-mode.active {
+  background-color: #ef8b43;
+  color: #e0e1dd;
+  transition: background-color 0.3s ease-in-out;
+}
+
+#setting-pomodoro-mode.active {
+  background-color: #7b1cff;
+  color: #e0e1dd;
+  transition: background-color 0.3s ease-in-out;
+}
+
+#setting-mode-note {
+  font-size: 10px;
+  color: #778da9;
+  margin: 1px;
 }

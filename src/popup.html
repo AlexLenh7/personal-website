@@ -1,56 +1,143 @@
 <!DOCTYPE html>
 <html>
-  <div class="popup_window">
+  <div class="popup-window">
     <head>
       <title>Lock In</title>
     </head>
 
     <!-- Header title with quote -->
-    <!-- TODO: Add a Idea icon to Quote -->
     <header>
       <link rel="stylesheet" href="popup.css" />
-      <h1 class="Title">Lock In</h1>
-      <p class="Quote">Its time to lock In...</p>
+      <h1 class="title">Lock In</h1>
+      <div class="quote-container">
+        <div class="quote">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="icon"
+            viewBox="0 0 640 640"
+          >
+            <!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+            <path
+              d="M424.5 355.1C449 329.2 464 294.4 464 256C464 176.5 399.5 112 320 112C240.5 112 176 176.5 176 256C176 294.4 191 329.2 215.5 355.1C236.8 377.5 260.4 409.1 268.8 448L371.2 448C379.6 409 403.2 377.5 424.5 355.1zM459.3 388.1C435.7 413 416 443.4 416 477.7L416 496C416 540.2 380.2 576 336 576L304 576C259.8 576 224 540.2 224 496L224 477.7C224 443.4 204.3 413 180.7 388.1C148 353.7 128 307.2 128 256C128 150 214 64 320 64C426 64 512 150 512 256C512 307.2 492 353.7 459.3 388.1zM272 248C272 261.3 261.3 272 248 272C234.7 272 224 261.3 224 248C224 199.4 263.4 160 312 160C325.3 160 336 170.7 336 184C336 197.3 325.3 208 312 208C289.9 208 272 225.9 272 248z"
+            />
+          </svg>
+          Its time to lock In...
+        </div>
+      </div>
     </header>
 
     <body>
       <!-- tabs for settings, websites, etc -->
-      <div class="tab_options">
-        <button class="tab active">Settings</button>
-        <button class="tab">Statistics</button>
+      <div class="tab-options">
+        <button class="tab active">Dashboard</button>
         <button class="tab">Websites</button>
+        <button class="tab">Settings</button>
       </div>
 
       <!-- Main section for content in each tab -->
       <!-- TODO: Start implementing sliders, dropdown menus, input fields, etc -->
       <main>
+        <!-- Dashboard tab -->
         <div class="main">
-          <div class="tab_content active">
-            <section class="settings_tab">
+          <div class="tab-content active">
+            <section class="Dashboard-tab">
+              <h2>Time Spent</h2>
               <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Distinctio reiciendis facilis, magni commodi quasi, voluptatem
-                qui repellat obcaecati, eos sit iure dolorum quo tempora
-                consequatur culpa ab! Odio, fugit molestias?
+                Total: <span id="total-time">0h 0m</span> (<span
+                  id="percent-day"
+                  >0%</span
+                >)
               </p>
+              <canvas id="stats-chart"></canvas>
+              <ul id="site-stats">
+                <!-- Populated dynamically -->
+              </ul>
             </section>
           </div>
 
-          <div class="tab_content">
-            <section class="stats_tab">
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt,
-                deleniti!
-              </p>
+          <!-- Website tab -->
+          <div class="tab-content">
+            <section class="websites-tab">
+              <label>
+                <input
+                  type="text"
+                  id="new-website"
+                  placeholder="Enter a website (e.g. youtube.com)"
+                />
+              </label>
+              <div id="website-list"></div>
+              <div class="website-buttons">
+                <button id="website-add">Add</button>
+              </div>
             </section>
           </div>
 
-          <div class="tab_content">
-            <section class="websites_tab">
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                Mollitia, suscipit.
-              </p>
+          <!-- Settings tab -->
+          <div class="tab-content">
+            <section class="settings-tab">
+              <div class="setting-action-container">
+                <div class="setting-actions">
+                  <div class="tab_slider"></div>
+                  <button
+                    class="setting-buttons"
+                    id="block"
+                    data-color="#ca3535"
+                  >
+                    Block
+                  </button>
+                  <button
+                    class="setting-buttons"
+                    id="warn"
+                    data-color="#ce8c3a"
+                  >
+                    Warn
+                  </button>
+                  <button
+                    class="setting-buttons"
+                    id="disable"
+                    data-color="#a1a1a1"
+                  >
+                    Disable
+                  </button>
+                </div>
+              </div>
+              <h2 id="setting-action-note">Select a website action</h2>
+              <div class="setting-time-container">
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    class="time-input"
+                    id="time-field-hours"
+                    maxlength="2"
+                    placeholder=" "
+                  />
+                  <label id="label-hours">Hour</label>
+                </div>
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    class="time-input"
+                    id="time-field-minutes"
+                    maxlength="2"
+                    placeholder=" "
+                  />
+                  <label id="label-minutes">Minute</label>
+                </div>
+                <button id="time-disable">Disable</button>
+              </div>
+              <h2 id="setting-time-note">Max time allowed</h2>
+              <div class="dropdown-mode">
+                <button id="setting-normal-mode" class="mode-button">
+                  Normal
+                </button>
+                <button id="setting-focus-mode" class="mode-button">
+                  Focus
+                </button>
+                <button id="setting-pomodoro-mode" class="mode-button">
+                  Pomodoro
+                </button>
+              </div>
+              <h2 id="setting-mode-note">Select a mode</h2>
             </section>
           </div>
         </div>
